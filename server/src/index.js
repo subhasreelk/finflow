@@ -21,10 +21,12 @@ app.get('/', (req, res) => {
 })
 
 // Routes go here later
-// app.use('/api/auth', require('./routes/auth'))
-// app.use('/api/transactions', require('./routes/transactions'))
-// app.use('/api/budgets', require('./routes/budgets'))
-// app.use('/api/analytics', require('./routes/analytics'))
+app.use('/api/auth', require('./routes/auth'))
+app.use('/api/transactions', require('./routes/transactions'))
+app.use('/api/budgets', require('./routes/budgets'))
+app.use('/api/analytics', require('./routes/analytics'))
+app.use('/api/reports', require('./routes/reports'))
+
 
 app.listen(process.env.PORT, () => {
   console.log(`🚀 Server on port ${process.env.PORT}`)
