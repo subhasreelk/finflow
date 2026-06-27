@@ -1,3 +1,41 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ─── Global base ─────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #060606;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent iOS tap highlight */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── Custom scrollbar (dark theme) ──────────── */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: #0e0e0e; }
+::-webkit-scrollbar-thumb  { background: #2a2a2a; border-radius: 2px; }
+
+/* ─── Input date/month native fix ────────────── */
+input[type="month"],
+input[type="date"] {
+  color-scheme: dark;
+}
+
+/* ─── Tailwind green override — use our brand green ─── */
+.text-green  { color: #22c55e !important; }
+.bg-green    { background-color: #22c55e !important; }
+.border-green { border-color: #22c55e !important; }
+
+/* Focus ring — green instead of default blue */
+:focus-visible {
+  outline: 2px solid #22c55e;
+  outline-offset: 2px;
+}
